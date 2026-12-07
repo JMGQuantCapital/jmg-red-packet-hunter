@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>JMG Red Packet Hunter</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2d;--panel2:#19263a;--line:#29384d;--text:#f3f6fb;--muted:#9aabc0;--green:#55d68b;--amber:#f4bd57;--blue:#66b7ff;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0,#1a3150 0,transparent 36%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:18px 14px 42px}.top{display:flex;align-items:center;gap:12px;margin:8px 0 20px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#8de36e,#25a95f);display:grid;place-items:center;color:#092316;font-weight:900;font-size:19px}.brand{font-weight:800;font-size:18px}.sub{color:var(--muted);font-size:12px;letter-spacing:.12em}.pill{margin-left:auto;border:1px solid #315c49;color:var(--green);border-radius:30px;padding:6px 10px;font-size:11px}
+h1{font-size:28px;line-height:1.1;margin:12px 0 5px}.lead{color:var(--muted);margin:0 0 18px}.card{background:linear-gradient(145deg,var(--panel),#101a29);border:1px solid var(--line);border-radius:18px;padding:16px;margin:13px 0;box-shadow:0 12px 30px #0002}.kicker{font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:700}.hero-code{font-size:25px;font-weight:850;letter-spacing:.06em;overflow-wrap:anywhere;margin:9px 0}.empty{color:var(--muted);font-size:18px;font-weight:650;margin:12px 0}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.status{font-size:11px;border-radius:20px;padding:5px 9px;background:#493a1b;color:#ffd889;border:1px solid #755b2b}.muted{color:var(--muted)}button,.btn{border:0;border-radius:12px;padding:12px 14px;font-weight:750;font-size:14px;cursor:pointer;background:var(--blue);color:#071626}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button.green{background:var(--green);color:#092316}.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.btnrow button{flex:1;min-width:115px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:12px}.metric b{display:block;font-size:21px;margin-top:3px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field textarea{width:100%;border:1px solid var(--line);background:#0b1422;color:var(--text);border-radius:10px;padding:12px;font:inherit}.field textarea{min-height:78px;resize:vertical}.item{padding:13px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0}.code{font-weight:850;font-size:19px;letter-spacing:.04em;overflow-wrap:anywhere}.small{font-size:12px;color:var(--muted);line-height:1.5}.link{color:var(--blue);text-decoration:none;overflow-wrap:anywhere}.hidden{display:none!important}.notice{border-left:3px solid var(--amber);padding:10px 12px;background:#332a19;border-radius:8px;color:#ffe2a6;font-size:13px;line-height:1.45}.footer{color:var(--muted);font-size:11px;text-align:center;margin:22px 0}
+@media(min-width:600px){.wrap{padding:26px 22px 50px}.hero-code{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">JH</div>
+    <div><div class="brand">JMG RED PACKET HUNTER</div><div class="sub">DISCOVERY DASHBOARD · V1.0</div></div>
+    <div class="pill" id="connectionPill">LOCAL MODE</div>
+  </header>
+
+  <h1>Code Hunter</h1>
+  <p class="lead">Review possible Binance Red Packet codes and their original public sources.</p>
+
+  <section class="card">
+    <div class="kicker">LATEST DISCOVERED CANDIDATE</div>
+    <div class="hero-code" id="heroCode">Waiting for candidates…</div>
+    <div class="row"><span class="status" id="heroStatus">UNVERIFIED</span><span class="small" id="heroTime">No source received yet</span></div>
+    <div class="btnrow">
+      <button class="green" id="copyLatest" disabled>Copy code</button>
+      <button class="secondary" id="openLatest" disabled>Open source</button>
+    </div>
+  </section>
+
+  <div class="grid">
+    <div class="metric"><span class="small">Candidates stored</span><b id="countAll">0</b></div>
+    <div class="metric"><span class="small">New in this browser</span><b id="countNew">0</b></div>
+  </div>
+
+  <section class="card">
+    <div class="row" style="justify-content:space-between">
+      <strong>Discovery feed</strong>
+      <button class="secondary" id="refreshBtn">Refresh feed</button>
+    </div>
+    <p class="small" id="feedStatus">No scanner feed connected. You can import a JSON feed or add a candidate manually.</p>
+    <div id="feedList"><div class="empty">No codes found yet.</div></div>
+  </section>
+
+  <section class="card">
+    <strong>Connect the hosted scanner</strong>
+    <p class="small">Paste the public JSON feed URL supplied during deployment. Do not paste your Telegram bot token here.</p>
+    <div class="field"><label for="feedUrl">PUBLIC JSON FEED URL</label><input id="feedUrl" type="url" placeholder="https://example.com/candidates.json"></div>
+    <div class="btnrow"><button id="saveFeed" class="green">Save feed URL</button><button id="clearFeed" class="secondary">Clear</button></div>
+    <div class="field"><label for="jsonFile">OR IMPORT A JSON FILE</label><input id="jsonFile" type="file" accept=".json,application/json"></div>
+  </section>
+
+  <section class="card">
+    <strong>Add a candidate manually</strong>
+    <p class="small">Use this only for a code you found in a public post. It remains unverified until checked in Binance.</p>
+    <div class="field"><label for="codeInput">CODE</label><input id="codeInput" maxlength="32" autocomplete="off" placeholder="Enter candidate code"></div>
+    <div class="field"><label for="sourceInput">SOURCE URL</label><input id="sourceInput" type="url" placeholder="https://..."></div>
+    <div class="field"><label for="timeInput">PUBLISHED TIME / NOTE</label><input id="timeInput" placeholder="e.g. 2026-12-07 12:30 UTC"></div>
+    <button class="green" id="addCandidate">Add candidate</button>
+  </section>
+
+  <div class="notice">Safety: every code shown here is a candidate, not a guarantee. Confirm it in the official Binance app. Avoid repeated guesses; never share your Binance password, verification codes, or bot token.</div>
+  <div class="footer">JMG Quant Capital · JMG Red Packet Hunter V1.0 · The dashboard does not redeem codes.</div>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const STORE = "jmg_red_packet_candidates_v1";
+  const URLKEY = "jmg_red_packet_feed_url_v1";
+  let items = [];
+  let latestCode = null;
+
+  function loadLocal(){
+    try { items = JSON.parse(localStorage.getItem(STORE) || "[]"); if(!Array.isArray(items)) items=[]; }
+    catch(e){ items=[]; }
+    $("feedUrl").value = localStorage.getItem(URLKEY) || "";
+    render();
+  }
+  function persist(){ localStorage.setItem(STORE, JSON.stringify(items.slice(0,300))); }
+  function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  function validUrl(s){ try { const u=new URL(s); return u.protocol==="https:" || u.protocol==="http:"; } catch(e){return false;} }
+  function normalize(raw){
+    const arr = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.candidates) ? raw.candidates : []);
+    return arr.map(x=>({
+      code:String(x.code || x.candidate_code || "").trim().toUpperCase(),
+      source:String(x.source || x.url || x.link || "").trim(),
+      published:String(x.published || x.published_at || x.time || "").trim(),
+      status:"UNVERIFIED"
+    })).filter(x=>x.code && /^[A-Z0-9_-]{4,32}$/.test(x.code));
+  }
+  function merge(newItems){
+    const seen = new Set(items.map(x=>x.code+"|"+x.source));
+    let added=0;
+    for(const x of newItems){
+      const key=x.code+"|"+x.source;
+      if(!seen.has(key)){items.unshift(x);seen.add(key);added++;}
+    }
+    items=items.slice(0,300); persist(); render();
+    return added;
+  }
+  function render(){
+    $("countAll").textContent=items.length;
+    $("countNew").textContent=items.length;
+    const first=items[0];
+    latestCode=first?.code || null;
+    $("heroCode").textContent=first ? first.code : "Waiting for candidates…";
+    $("heroStatus").textContent="UNVERIFIED";
+    $("heroTime").textContent=first ? (first.published || "Publication time unavailable") : "No source received yet";
+    $("copyLatest").disabled=!first;
+    $("openLatest").disabled=!(first && validUrl(first.source));
+    $("feedList").innerHTML=items.length ? items.map((x,i)=>`
+      <div class="item">
+        <div class="row" style="justify-content:space-between"><div class="code">${esc(x.code)}</div><span class="status">UNVERIFIED</span></div>
+        <div class="small">${esc(x.published || "Time unavailable")}</div>
+        <div class="small">${x.source && validUrl(x.source) ? `<a class="link" href="${esc(x.source)}" target="_blank" rel="noopener">Open original source</a>` : "Source link unavailable"}</div>
+        <div class="btnrow"><button class="secondary" data-copy="${i}">Copy code</button></div>
+      </div>`).join("") : '<div class="empty">No codes found yet.</div>';
+    document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>copy(items[Number(b.dataset.copy)]?.code)));
+  }
+  async function copy(value){
+    if(!value)return;
+    try{await navigator.clipboard.writeText(value); $("feedStatus").textContent="Code copied. Verify it manually in Binance.";}
+    catch(e){$("feedStatus").textContent="Copy unavailable in this browser. Select and copy the code manually.";}
+  }
+  async function refresh(){
+    const url=$("feedUrl").value.trim();
+    if(!url){$("feedStatus").textContent="Add a public JSON feed URL first, or import a JSON file.";return;}
+    if(!validUrl(url)){$("feedStatus").textContent="Please enter a valid HTTP or HTTPS URL.";return;}
+    $("feedStatus").textContent="Checking hosted feed…";
+    try{
+      const r=await fetch(url,{cache:"no-store"});
+      if(!r.ok)throw new Error("HTTP "+r.status);
+      const data=await r.json();
+      const n=merge(normalize(data));
+      $("connectionPill").textContent="FEED CONNECTED";
+      $("feedStatus").textContent=`Feed checked. ${n} new candidate(s) added. Last checked: ${new Date().toLocaleString()}`;
+    }catch(e){
+      $("connectionPill").textContent="FEED ERROR";
+      $("feedStatus").textContent="Could not load feed: "+e.message+". The host must allow browser access (CORS) and return JSON.";
+    }
+  }
+  $("copyLatest").addEventListener("click",()=>copy(latestCode));
+  $("openLatest").addEventListener("click",()=>{const x=items[0];if(x&&validUrl(x.source))window.open(x.source,"_blank","noopener");});
+  $("refreshBtn").addEventListener("click",refresh);
+  $("saveFeed").addEventListener("click",()=>{const u=$("feedUrl").value.trim();if(u&&!validUrl(u)){$("feedStatus").textContent="Enter a valid HTTP or HTTPS URL.";return;}localStorage.setItem(URLKEY,u);$("feedStatus").textContent="Feed URL saved on this device.";});
+  $("clearFeed").addEventListener("click",()=>{localStorage.removeItem(URLKEY);$("feedUrl").value="";$("connectionPill").textContent="LOCAL MODE";$("feedStatus").textContent="Feed URL cleared.";});
+  $("jsonFile").addEventListener("change",async e=>{
+    const f=e.target.files?.[0];if(!f)return;
+    try{const data=JSON.parse(await f.text());const n=merge(normalize(data));$("feedStatus").textContent=`Imported JSON. ${n} new candidate(s) added.`;}
+    catch(err){$("feedStatus").textContent="Could not read JSON file. Check its format.";}
+    e.target.value="";
+  });
+  $("addCandidate").addEventListener("click",()=>{
+    const code=$("codeInput").value.trim().toUpperCase();
+    const source=$("sourceInput").value.trim();
+    const published=$("timeInput").value.trim();
+    if(!/^[A-Z0-9_-]{4,32}$/.test(code)){$("feedStatus").textContent="Enter a code containing 4–32 letters, numbers, underscores or hyphens.";return;}
+    if(source&&!validUrl(source)){$("feedStatus").textContent="Source must be a valid HTTP or HTTPS URL.";return;}
+    merge([{code,source,published,status:"UNVERIFIED"}]);
+    $("codeInput").value="";$("sourceInput").value="";$("timeInput").value="";
+    $("feedStatus").textContent="Candidate saved locally on this device. It has not been verified.";
+  });
+  loadLocal();
+})();
+</script>
+</body>
+</html>
