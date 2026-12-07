@@ -1,6 +1,6 @@
 name: JMG Red Packet Hunter
 
-on:
+'on':
   workflow_dispatch:
   schedule:
     - cron: "*/5 * * * *"
@@ -16,7 +16,6 @@ jobs:
   scan:
     runs-on: ubuntu-latest
     timeout-minutes: 3
-
     steps:
       - name: Check out hunter
         uses: actions/checkout@v4
