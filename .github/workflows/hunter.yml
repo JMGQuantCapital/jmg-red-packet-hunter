@@ -1,6 +1,6 @@
 name: JMG Red Packet Hunter
 
-'on':
+on:
   workflow_dispatch:
   schedule:
     - cron: "*/5 * * * *"
